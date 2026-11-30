@@ -258,6 +258,7 @@ form{background:#fff;border-radius:20px;padding:30px;box-shadow:0 40px 80px -34p
 .f-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .f-submit{width:100%;padding:15px;background:var(--blue);color:#fff;border:none;border-radius:10px;font-weight:800;cursor:pointer;font-family:inherit;margin-top:6px;font-size:1rem;transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px}
 .f-submit:hover{background:var(--blue-d)}
+.f-submit:disabled,.f-submit:disabled:hover{background:#9fb6cf;cursor:not-allowed;box-shadow:none}
 .f-note{font-size:.68rem;color:var(--muted2);text-align:center;margin-top:10px}
 .f-warn{display:none;background:#eff6ff;border:1px solid #bcd9f6;color:#1d4e86;font-size:.78rem;line-height:1.5;padding:10px 12px;border-radius:9px;margin:2px 0 8px}
 .f-warn.show{display:block}
@@ -760,6 +761,7 @@ document.querySelectorAll('form.lead-form').forEach(function(f){
       if(/Mudan/i.test(tp)){ warn.innerHTML=_WMUD; warn.classList.add('firm'); warn.classList.add('show'); }
       else if(/avulsa/i.test(tp)||/Até R\$ 10 mil/.test(vl)){ warn.innerHTML=_WSOFT; warn.classList.remove('firm'); warn.classList.add('show'); }
       else { warn.classList.remove('show'); warn.classList.remove('firm'); }
+      nextB.disabled = /Mudan/i.test(tp); // mudanca/residencial: nao deixa enviar
     }); });
   }
 
@@ -776,9 +778,11 @@ document.querySelectorAll('form.lead-form').forEach(function(f){
     backB.hidden = cur===0;
     nextB.innerHTML = (cur===total-1 ? 'Solicitar proposta' : 'Continuar') + ' <span class="ar">→</span>';
     if(cur===2){ paintGeo(); if(geoRes && geoRes.out && !geoAck){ nextB.innerHTML='Seguir mesmo assim <span class="ar">→</span>'; } }
+    nextB.disabled = (cur===total-1 && /Mudan/i.test((f.querySelector('[name="tipo_operacao"]')||{}).value||''));
     var fst=steps[cur].querySelector('input,select'); if(fst){ setTimeout(function(){ try{ fst.focus({preventScroll:true}); }catch(e){} },50); }
   }
   nextB.addEventListener('click',function(){
+    if(nextB.disabled) return;
     if(!validStep()) return;
     if(cur===2){ paintGeo(); if(geoRes && geoRes.out && !geoAck){ geoAck=true; render(); return; } }
     if(cur<total-1){ cur++; render(); } else { _enviar(f); }
