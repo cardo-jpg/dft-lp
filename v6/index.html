@@ -261,6 +261,7 @@ form{background:#fff;border-radius:20px;padding:30px;box-shadow:0 40px 80px -34p
 .f-note{font-size:.68rem;color:var(--muted2);text-align:center;margin-top:10px}
 .f-warn{display:none;background:#eff6ff;border:1px solid #bcd9f6;color:#1d4e86;font-size:.78rem;line-height:1.5;padding:10px 12px;border-radius:9px;margin:2px 0 8px}
 .f-warn.show{display:block}
+.f-warn.firm{background:#fff6e8;border-color:#f0c674;color:#7a4b05}
 .f-ok{display:none;text-align:center;padding:18px 6px}.f-ok.show{display:block}
 .f-ok .ck{width:54px;height:54px;border-radius:50%;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;margin:0 auto 14px;font-size:1.4rem}.f-ok h4{color:var(--ink);margin-bottom:8px}.f-ok p{color:var(--muted);font-size:.84rem}
 /* form multi-etapas */
@@ -647,7 +648,7 @@ footer img{height:42px}
           <p class="f-q">Sobre a operação<small>Pra dimensionar a proposta certa.</small></p>
           <div class="f-field"><label>Volume de frete por mês</label><select name="volume" required><option value="">Selecione</option><option>Até R$ 10 mil</option><option>R$ 10–30 mil</option><option>R$ 30–100 mil</option><option>Acima de R$ 100 mil</option></select></div>
           <div class="f-field"><label>Tipo de operação</label><select name="tipo_operacao" required><option value="">Selecione</option><option>Distribuição recorrente</option><option>Pontual / avulsa</option><option>Mudança / residencial</option></select></div>
-          <div class="f-warn">A DFT é especializada em <b>distribuição B2B recorrente</b>. Para fretes pontuais ou mudanças talvez não sejamos o parceiro ideal, mas se quiser pode enviar que avaliamos.</div>
+          <div class="f-warn">A DFT é especializada em <b>distribuição B2B recorrente</b>. Para fretes pontuais ou de baixo volume talvez não sejamos o parceiro ideal, mas se quiser pode enviar que avaliamos.</div>
         </div>
 
         <div class="f-nav" id="fNav">
@@ -751,7 +752,16 @@ document.querySelectorAll('form.lead-form').forEach(function(f){
   cidInp.addEventListener('input',function(){ geoAck=false; paintGeo(); });
   cityLink.addEventListener('click',function(){ cidInp.value=''; geoAck=false; paintGeo(); cidInp.focus(); });
 
-  if(warn){ f.querySelectorAll('[name="tipo_operacao"],[name="volume"]').forEach(function(s){ s.addEventListener('change',function(){ var tp=(f.querySelector('[name="tipo_operacao"]')||{}).value||'', vl=(f.querySelector('[name="volume"]')||{}).value||''; warn.classList.toggle('show',/avulsa|Mudan/i.test(tp)||/Até R\$ 10 mil/.test(vl)); }); }); }
+  if(warn){
+    var _WSOFT='A DFT é especializada em <b>distribuição B2B recorrente</b>. Para fretes pontuais ou de baixo volume talvez não sejamos o parceiro ideal, mas se quiser pode enviar que avaliamos.';
+    var _WMUD='<b>Não atendemos mudanças nem fretes residenciais.</b> Somos uma transportadora focada em distribuição B2B recorrente (de empresa para empresa) — para esse tipo de serviço, infelizmente não somos o parceiro indicado.';
+    f.querySelectorAll('[name="tipo_operacao"],[name="volume"]').forEach(function(s){ s.addEventListener('change',function(){
+      var tp=(f.querySelector('[name="tipo_operacao"]')||{}).value||'', vl=(f.querySelector('[name="volume"]')||{}).value||'';
+      if(/Mudan/i.test(tp)){ warn.innerHTML=_WMUD; warn.classList.add('firm'); warn.classList.add('show'); }
+      else if(/avulsa/i.test(tp)||/Até R\$ 10 mil/.test(vl)){ warn.innerHTML=_WSOFT; warn.classList.remove('firm'); warn.classList.add('show'); }
+      else { warn.classList.remove('show'); warn.classList.remove('firm'); }
+    }); });
+  }
 
   function mark(el){ el.classList.add('f-invalid'); setTimeout(function(){ el.classList.remove('f-invalid'); },1500); }
   function validStep(){
