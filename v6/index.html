@@ -172,10 +172,11 @@ section{padding:86px 0}
 .cov-stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 22px;box-shadow:0 18px 40px -30px rgba(11,34,56,.5)}
 .cov-stat b{font-weight:900;font-size:2.1rem;color:var(--blue);display:block}
 .cov-stat span{font-size:.86rem;color:var(--muted);font-weight:600}
-.cov-mini{display:flex;flex-wrap:wrap;gap:16px 26px;margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
-.cov-mini>div{min-width:120px}
-.cov-mini>div b{display:block;font-size:1.5rem;font-weight:900;color:var(--blue);line-height:1}
-.cov-mini>div span{display:block;font-size:.74rem;color:var(--muted);font-weight:600;margin-top:4px}
+.cov-mini{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
+.cov-mini>div{min-width:0}
+.cov-mini>div b{display:block;font-size:1.45rem;font-weight:900;color:var(--blue);line-height:1}
+.cov-mini>div span{display:block;font-size:.72rem;color:var(--muted);font-weight:600;margin-top:5px;line-height:1.25}
+@media(max-width:560px){.cov-mini{grid-template-columns:repeat(2,1fr);gap:16px 18px}}
 
 /* SERVICES */
 .svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
@@ -370,6 +371,57 @@ footer img{height:42px}
   .cta .grid{grid-template-columns:1fr;gap:30px}.cta h2{font-size:1.9rem}
 }
 @media(max-width:560px){.svc-grid,.why-grid,.seg-grid,.cov-stats{grid-template-columns:1fr}.prazo-badges .pb{flex:1}.ht{padding:15px 16px}.ht b{font-size:1.5rem}}
+
+/* ===== animação: caminho da carga (processo) ===== */
+.flowsec{background:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.flow-wrap{max-width:700px;margin:38px auto 0;position:relative}
+.flow{position:relative}
+.flow-rail{position:absolute;left:27px;top:18px;bottom:60px;width:3px;background:var(--line);border-radius:3px;overflow:hidden}
+.flow-rail i{position:absolute;inset:0;background:linear-gradient(var(--blue2),var(--blue-d));transform:scaleY(0);transform-origin:top;transition:transform 2.5s linear .12s}
+.flow.play .flow-rail i{transform:scaleY(1)}
+.fstep{position:relative;display:flex;gap:18px;padding-bottom:26px;opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.fstep:last-child{padding-bottom:0}
+.flow.play .fstep{opacity:1;transform:none;transition-delay:var(--d)}
+.fdot{flex:0 0 56px;height:56px;border-radius:50%;background:var(--white);border:2px solid var(--line);display:grid;place-items:center;color:var(--muted2);position:relative;z-index:2;transition:border-color .45s,color .45s,box-shadow .45s}
+.flow.play .fstep .fdot{border-color:var(--blue);color:var(--blue);box-shadow:0 0 0 5px var(--blue-soft);transition-delay:var(--d)}
+.fdot svg{width:24px;height:24px}
+.fbody{padding-top:8px}
+.fbody h4{font-size:1.05rem;color:var(--ink);margin:0 0 3px;font-weight:800}
+.fbody p{font-size:.92rem;color:var(--ink2);margin:0;line-height:1.5}
+.fguard{margin-top:11px;background:var(--white);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:11px;padding:13px 15px;display:grid;gap:10px}
+.fguard .gi{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;color:var(--ink);line-height:1.46}
+.fguard .gi svg{flex:0 0 18px;width:18px;height:18px;margin-top:2px;color:var(--blue)}
+.fguard .gi b{font-weight:800}
+
+/* ===== animação: torre de controle / SSW (tecnologia) ===== */
+.ssw-note{max-width:680px;margin:4px auto 34px;text-align:center;font-size:1.02rem;color:var(--ink2);line-height:1.62}
+.ssw-note b{color:var(--ink)}
+.ctrl{display:grid;grid-template-columns:1fr auto 1fr;gap:22px;align-items:center;max-width:980px;margin:0 auto}
+.ctrl-col{display:grid;gap:14px}
+.ctrl-card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:15px 16px;box-shadow:0 12px 30px -22px rgba(11,35,56,.5)}
+.ctrl-card .cc-h{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.ctrl-card .cc-i{flex:0 0 34px;height:34px;border-radius:9px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center}
+.ctrl-card .cc-i svg{width:19px;height:19px}
+.ctrl-card h4{font-size:.98rem;color:var(--ink);margin:0;font-weight:800}
+.ctrl-card p{font-size:.85rem;color:var(--ink2);margin:0;line-height:1.46}
+.ctrl-card .live{display:inline-flex;align-items:center;gap:6px;font-size:.68rem;font-weight:700;color:var(--blue-d);margin-top:9px;text-transform:uppercase;letter-spacing:.04em}
+.ctrl-card .live i{width:7px;height:7px;border-radius:50%;background:#19a24a;animation:livep 1.9s infinite}
+@keyframes livep{0%{box-shadow:0 0 0 0 rgba(25,162,74,.5)}70%{box-shadow:0 0 0 7px rgba(25,162,74,0)}100%{box-shadow:0 0 0 0 rgba(25,162,74,0)}}
+.ctrl-hub{position:relative;width:250px;height:250px;display:grid;place-items:center;margin:0 auto}
+.ctrl-ring{position:absolute;border:1.5px solid var(--line);border-radius:50%}
+.ctrl-ring.r1{inset:0}.ctrl-ring.r2{inset:40px}.ctrl-ring.r3{inset:82px}
+.ctrl-ping{position:absolute;inset:0;border:2px solid var(--blue2);border-radius:50%;opacity:0;animation:cping 3.4s ease-out infinite}
+.ctrl-ping.d{animation-delay:1.7s}
+@keyframes cping{0%{transform:scale(.32);opacity:.5}80%{opacity:0}100%{transform:scale(1.03);opacity:0}}
+.ctrl-sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(30,111,192,0) 0 300deg,rgba(30,111,192,.22) 352deg,rgba(30,111,192,.42) 360deg);-webkit-mask:radial-gradient(circle,transparent 0 9%,#000 10%);mask:radial-gradient(circle,transparent 0 9%,#000 10%);animation:csweep 4.5s linear infinite}
+@keyframes csweep{to{transform:rotate(360deg)}}
+.ctrl-core{position:relative;z-index:3;width:116px;height:116px;border-radius:50%;background:linear-gradient(150deg,var(--blue2),var(--blue-deep));color:#fff;display:grid;place-items:center;text-align:center;box-shadow:0 20px 44px -16px rgba(13,63,120,.65);padding:10px}
+.ctrl-core b{font-size:1.5rem;font-weight:900;letter-spacing:.06em;line-height:1}
+.ctrl-core span{display:block;font-size:.57rem;font-weight:700;opacity:.9;margin-top:6px;letter-spacing:.09em;text-transform:uppercase}
+.ctrl-blip{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--blue2);box-shadow:0 0 0 3px var(--white);z-index:2}
+.ctrl-blip.b1{top:30%;left:23%}.ctrl-blip.b2{top:65%;left:71%}.ctrl-blip.b3{top:21%;left:67%}
+@media(max-width:860px){.ctrl{grid-template-columns:1fr;max-width:460px}.ctrl-hub{order:-1;margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){.flow-rail i{transform:scaleY(1);transition:none}.fstep{opacity:1;transform:none;transition:none}.ctrl-ping{display:none}.ctrl-sweep,.ctrl-card .live i{animation:none}}
 </style>
 </head>
 <body>
@@ -481,7 +533,7 @@ footer img{height:42px}
             <div class="f-row"><div class="f-field"><label>CNPJ</label><input name="cnpj" placeholder="00.000.000/0000-00" inputmode="numeric" maxlength="18" required/></div><div class="f-field"><label>WhatsApp</label><input name="whatsapp" placeholder="(11) 9 0000-0000" required/></div></div>
           </div>
           <div class="f-step" data-step="2">
-            <p class="f-q">Onde você precisa de frete<small>Nossa coleta é feita na região de São Paulo.</small></p>
+            <p class="f-q">Onde você precisa de atendimento<small>Nossa coleta é feita na região de São Paulo.</small></p>
             <div class="f-row" style="grid-template-columns:90px 1fr">
               <div class="f-field"><label>UF</label><select name="uf" required><option value="">—</option></select></div>
               <div class="f-field"><label>Cidade</label><input name="cidade" placeholder="Digite a cidade" autocomplete="off" required/><datalist></datalist></div>
@@ -492,9 +544,9 @@ footer img{height:42px}
           </div>
           <div class="f-step" data-step="3">
             <p class="f-q">Sobre a operação<small>Pra dimensionar a proposta certa.</small></p>
-            <div class="f-field"><label>Quanto você gasta com frete por mês?</label><select name="volume" required><option value="">Selecione</option><option>Até R$ 10 mil</option><option>R$ 10–30 mil</option><option>R$ 30–100 mil</option><option>Acima de R$ 100 mil</option></select></div>
+            <div class="f-field"><label>Quanto você gasta com transporte por mês?</label><select name="volume" required><option value="">Selecione</option><option>Até R$ 10 mil</option><option>R$ 10–30 mil</option><option>R$ 30–100 mil</option><option>Acima de R$ 100 mil</option></select></div>
             <div class="f-field"><label>Tipo de operação</label><select name="tipo_operacao" required><option value="">Selecione</option><option>Distribuição recorrente</option><option>Pontual / avulsa</option><option>Mudança / residencial</option></select></div>
-            <div class="f-warn">A DFT é especializada em <b>distribuição B2B recorrente</b>. Para fretes pontuais ou de baixo volume talvez não sejamos o parceiro ideal, mas se quiser pode enviar que avaliamos.</div>
+            <div class="f-warn">A DFT é especializada em <b>distribuição B2B recorrente</b>. Para demandas pontuais ou de baixo volume talvez não sejamos o parceiro ideal, mas se quiser pode enviar que avaliamos.</div>
           </div>
           <div class="f-nav">
             <button type="button" class="f-back" hidden>← Voltar</button>
@@ -511,12 +563,36 @@ footer img{height:42px}
 <!-- SERVICES -->
 <section id="solucao">
   <div class="wrap">
-    <div class="head center"><span class="tag rv">Mais do que transporte</span><h2 class="htitle rv d1">Uma solução logística <span class="blue">completa</span></h2><p class="hsub rv d2">Da armazenagem à entrega, a DFT integra cada etapa para a sua carga fluir com eficiência e previsibilidade.</p></div>
+    <div class="head center"><span class="tag rv">Mais do que transporte</span><h2 class="htitle rv d1">Uma solução logística <span class="blue">completa</span></h2><p class="hsub rv d2">Da coleta à entrega, a DFT integra cada etapa para a sua carga fluir com eficiência e previsibilidade.</p></div>
     <div class="svc-grid">
       <div class="svc rv"><div class="svc-ph" style="background-image:url('assets/dft/armazem.jpg')"><div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-5 9 5v12"/><path d="M3 21h18"/><path d="M8 21v-6h8v6"/><path d="M8 15h8"/></svg></div></div><div class="svc-body"><h3>Armazenagem</h3><p>Estoque estratégico com gestão WMS, garantindo organização, controle e disponibilidade para a sua operação.</p></div></div>
       <div class="svc rv d1"><div class="svc-ph" style="background-image:url('assets/dft/picking.jpg')"><div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/><path d="m9 13 2 2 4-4"/></svg></div></div><div class="svc-body"><h3>Picking &amp; Packing</h3><p>Processos ágeis de separação, conferência e embalagem para expedições eficientes e seguras.</p></div></div>
       <div class="svc rv d2"><div class="svc-ph" style="background-image:url('assets/dft/crossdocking.jpg')"><div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h13l-3.5-3.5"/><path d="M21 16H8l3.5 3.5"/></svg></div></div><div class="svc-body"><h3>Cross Docking</h3><p>Recebimento e expedição integrados, sem estoque parado. Mais agilidade e um fluxo logístico muito mais eficiente.</p></div></div>
       <div class="svc rv d3"><div class="svc-ph" style="background-image:url('assets/dft/agendamento.jpg')"><div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg></div></div><div class="svc-body"><h3>Cargas agendadas ou Spot</h3><p>Soluções flexíveis para pedidos programados ou emergenciais, mantendo a sua operação sempre em movimento.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSO (animado) -->
+<section class="flowsec" id="processo">
+  <div class="wrap">
+    <div class="head center"><span class="tag rv">Como funciona</span><h2 class="htitle rv d1">O caminho da sua carga, <span class="blue">sob controle do início ao fim</span></h2><p class="hsub rv d2">Cada etapa é registrada, conferida e monitorada — da coleta à entrega, sem carga solta no caminho.</p></div>
+    <div class="flow-wrap">
+      <div class="flow">
+        <div class="flow-rail"><i></i></div>
+        <div class="fstep" style="--d:.1s"><div class="fdot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.7"/><circle cx="17.5" cy="18" r="1.7"/></svg></div><div class="fbody"><h4>Coleta na sua empresa</h4><p>Retiramos a carga no endereço combinado, dentro da janela acordada com o seu time.</p></div></div>
+        <div class="fstep" style="--d:.45s"><div class="fdot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-5 9 5v12"/><path d="M3 21h18"/><path d="M8 21v-6h8v6"/></svg></div><div class="fbody"><h4>Chegada ao CD</h4><p>A carga entra no nosso centro de distribuição em Vargem Grande Paulista.</p></div></div>
+        <div class="fstep" style="--d:.8s"><div class="fdot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="m9 13 2 2 4-4"/></svg></div><div class="fbody"><h4>Entrada e conferência</h4><p>Cada volume é conferido e registrado no sistema no momento da entrada.</p></div></div>
+        <div class="fstep" style="--d:1.15s"><div class="fdot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="5" r="2.2"/><path d="M8.2 19H14a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h5.8"/></svg></div><div class="fbody"><h4>Expedição e roteirização</h4><p>Separação e definição do melhor trajeto até o destino final da carga.</p></div></div>
+        <div class="fstep" style="--d:1.5s"><div class="fdot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div class="fbody"><h4>Em rota, rastreada em tempo real</h4><p>Veículo monitorado por GPS e pela torre de controle durante todo o percurso.</p></div></div>
+        <div class="fstep" style="--d:1.85s"><div class="fdot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg></div><div class="fbody"><h4>Segunda conferência pelo motorista</h4><p>Antes de seguir viagem, o motorista refaz a conferência da carga embarcada.</p></div></div>
+        <div class="fstep" style="--d:2.2s"><div class="fdot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.3-3 7.6-7 8.5-4-.9-7-4.2-7-8.5V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg></div><div class="fbody"><h4>Carga 100% sob controle</h4>
+          <div class="fguard">
+            <div class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>A <b>porta do baú só abre com autorização da central</b> — nunca pelo motorista por conta própria.</span></div>
+            <div class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.8 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>Mudou a rota? O <b>sistema bloqueia automaticamente</b> e aciona o monitoramento.</span></div>
+          </div>
+        </div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -535,11 +611,11 @@ footer img{height:42px}
 <!-- LOGISTICA INTELIGENTE -->
 <section>
   <div class="wrap">
-    <div class="head center"><span class="tag rv">Logística inteligente</span><h2 class="htitle rv d1">Tecnologia que protege a carga e <span class="blue">otimiza o frete</span></h2></div>
+    <div class="head center"><span class="tag rv">Logística inteligente</span><h2 class="htitle rv d1">Tecnologia que protege a carga e <span class="blue">otimiza a operação</span></h2></div>
     <div class="why-grid">
       <div class="why rv"><div class="wi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="5" r="2.2"/><path d="M8.2 19H14a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h5.8"/></svg></div><h3>Roteirização estratégica</h3><p>Planejamento de rotas para reduzir custo e entregar mais rápido, dentro do prazo acordado.</p></div>
       <div class="why rv d1"><div class="wi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h3>Rastreamento em tempo real</h3><p>Acompanhamento de cada etapa da entrega, com mais controle, transparência e segurança.</p></div>
-      <div class="why rv d2"><div class="wi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 12.5l3-3 2 2 4-4.5"/><path d="M9 21h6"/></svg></div><h3>Sistema TMS</h3><p>Gestão de transporte que integra e automatiza o processo, do planejamento à entrega.</p></div>
+      <div class="why rv d2"><div class="wi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 12.5l3-3 2 2 4-4.5"/><path d="M9 21h6"/></svg></div><h3>Sistema TMS</h3><p>Gestão de transporte que integra e automatiza o processo, do planejamento à entrega — com acompanhamento também pelo celular, via app do TMS.</p></div>
       <div class="why rv d3"><div class="wi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.3-3 7.6-7 8.5-4-.9-7-4.2-7-8.5V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Seguro de carga</h3><p>Proteção das mercadorias do início ao fim da operação, para total tranquilidade.</p></div>
     </div>
     <div class="sup rv">
@@ -549,6 +625,33 @@ footer img{height:42px}
         <div class="sup-chip"><img src="assets/fornecedores/omnilink.png" alt="Omnilink" loading="lazy"/></div>
         <div class="sup-chip"><img src="assets/fornecedores/onixsat.png" alt="Onixsat" loading="lazy"/></div>
         <div class="sup-chip"><img src="assets/fornecedores/sascar.png" alt="Sascar" loading="lazy"/></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECNOLOGIA / SSW (animado) -->
+<section id="tecnologia">
+  <div class="wrap">
+    <div class="head center"><span class="tag rv">Tecnologia e gerenciamento de risco</span><h2 class="htitle rv d1">Uma <span class="blue">torre de controle</span> cuidando da sua carga</h2></div>
+    <p class="ssw-note rv d2">Operamos no <b>SSW</b> — um dos sistemas de gestão de transporte <b>mais conhecidos entre as transportadoras do país</b> — integrado ao nosso gerenciamento de risco e ao monitoramento em tempo real.</p>
+    <div class="ctrl">
+      <div class="ctrl-col">
+        <div class="ctrl-card rv"><div class="cc-h"><div class="cc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 13v8"/><path d="M8 21h8"/><circle cx="12" cy="9" r="2"/><path d="M6 4.6a9 9 0 0 0 0 8.8"/><path d="M18 4.6a9 9 0 0 1 0 8.8"/></svg></div><h4>Torre de controle 24/7</h4></div><p>Equipe acompanhando cada operação em tempo real, todos os dias.</p><span class="live"><i></i> Monitorando agora</span></div>
+        <div class="ctrl-card rv d1"><div class="cc-h"><div class="cc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h4>Rastreamento GPS em tempo real</h4></div><p>Posição e status do veículo visíveis a cada instante do trajeto.</p></div>
+        <div class="ctrl-card rv d2"><div class="cc-h"><div class="cc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="5" r="2.2"/><path d="M8.2 19H14a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h5.8"/></svg></div><h4>Roteirização inteligente</h4></div><p>Melhor trajeto definido pelo sistema para prazo e custo sob controle.</p></div>
+      </div>
+      <div class="ctrl-hub rv d1">
+        <div class="ctrl-ring r1"></div><div class="ctrl-ring r2"></div><div class="ctrl-ring r3"></div>
+        <div class="ctrl-ping"></div><div class="ctrl-ping d"></div>
+        <div class="ctrl-sweep"></div>
+        <div class="ctrl-blip b1"></div><div class="ctrl-blip b2"></div><div class="ctrl-blip b3"></div>
+        <div class="ctrl-core"><div><b>SSW</b><span>TMS integrado</span></div></div>
+      </div>
+      <div class="ctrl-col">
+        <div class="ctrl-card rv"><div class="cc-h"><div class="cc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.3-3 7.6-7 8.5-4-.9-7-4.2-7-8.5V6z"/><path d="M9.5 9.5l5 5"/><path d="M14.5 9.5l-5 5"/></svg></div><h4>Cerca eletrônica e bloqueio</h4></div><p>Perímetros definidos no sistema; fora deles, o veículo pode ser bloqueado.</p></div>
+        <div class="ctrl-card rv d1"><div class="cc-h"><div class="cc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h4>Porta liberada só pela central</h4></div><p>O baú só é aberto com autorização da central — nunca pelo motorista.</p></div>
+        <div class="ctrl-card rv d2"><div class="cc-h"><div class="cc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></div><h4>App do motorista integrado</h4></div><p>Ocorrências, comprovantes e etapas da entrega direto pelo celular, no TMS.</p></div>
       </div>
     </div>
   </div>
@@ -573,7 +676,7 @@ footer img{height:42px}
 <!-- FIT -->
 <section>
   <div class="wrap">
-    <div class="head center"><span class="tag rv">O encaixe certo</span><h2 class="htitle rv d1">Distribuição B2B recorrente, <span class="blue">não frete avulso</span></h2></div>
+    <div class="head center"><span class="tag rv">O encaixe certo</span><h2 class="htitle rv d1">Distribuição B2B recorrente, <span class="blue">não transporte avulso</span></h2></div>
     <div class="fit rv d1">
       <h3>A DFT é para você se…</h3>
       <ul>
@@ -581,7 +684,7 @@ footer img{height:42px}
         <li><span class="mk">✓</span> Sua <b>distribuição é recorrente</b> e você valoriza prazo, acompanhamento e segurança.</li>
         <li><span class="mk">✓</span> Você movimenta <b>cargas de maior valor agregado</b> e quer um parceiro que acompanhe a operação.</li>
       </ul>
-      <div class="ex">Frete pontual, mudança residencial e transporte para pessoa física não são o nosso foco.</div>
+      <div class="ex">Transporte pontual, mudança residencial e cargas para pessoa física não são o nosso foco.</div>
     </div>
   </div>
 </section>
@@ -677,7 +780,7 @@ footer img{height:42px}
         </div>
 
         <div class="f-step" data-step="2">
-          <p class="f-q">Onde você precisa de frete<small>Nossa coleta é feita na região de São Paulo.</small></p>
+          <p class="f-q">Onde você precisa de atendimento<small>Nossa coleta é feita na região de São Paulo.</small></p>
           <div class="f-row" style="grid-template-columns:90px 1fr">
             <div class="f-field"><label>UF</label><select name="uf" id="fUf" required><option value="">—</option></select></div>
             <div class="f-field"><label>Cidade</label><input name="cidade" id="fCidade" placeholder="Digite a cidade" list="fCidades" autocomplete="off" required/><datalist id="fCidades"></datalist></div>
@@ -689,9 +792,9 @@ footer img{height:42px}
 
         <div class="f-step" data-step="3">
           <p class="f-q">Sobre a operação<small>Pra dimensionar a proposta certa.</small></p>
-          <div class="f-field"><label>Quanto você gasta com frete por mês?</label><select name="volume" required><option value="">Selecione</option><option>Até R$ 10 mil</option><option>R$ 10–30 mil</option><option>R$ 30–100 mil</option><option>Acima de R$ 100 mil</option></select></div>
+          <div class="f-field"><label>Quanto você gasta com transporte por mês?</label><select name="volume" required><option value="">Selecione</option><option>Até R$ 10 mil</option><option>R$ 10–30 mil</option><option>R$ 30–100 mil</option><option>Acima de R$ 100 mil</option></select></div>
           <div class="f-field"><label>Tipo de operação</label><select name="tipo_operacao" required><option value="">Selecione</option><option>Distribuição recorrente</option><option>Pontual / avulsa</option><option>Mudança / residencial</option></select></div>
-          <div class="f-warn">A DFT é especializada em <b>distribuição B2B recorrente</b>. Para fretes pontuais ou de baixo volume talvez não sejamos o parceiro ideal, mas se quiser pode enviar que avaliamos.</div>
+          <div class="f-warn">A DFT é especializada em <b>distribuição B2B recorrente</b>. Para demandas pontuais ou de baixo volume talvez não sejamos o parceiro ideal, mas se quiser pode enviar que avaliamos.</div>
         </div>
 
         <div class="f-nav" id="fNav">
@@ -718,6 +821,9 @@ addEventListener('scroll',function(){ nav.classList.toggle('scrolled',scrollY>20
 // reveal on scroll
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -7% 0px'});
 document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+// processo animado: toca a trilha quando entra na tela
+var pio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('play');pio.unobserve(e.target);}});},{threshold:.2});
+document.querySelectorAll('.flow').forEach(function(el){pio.observe(el);});
 // count up
 function countUp(el){
   var to=parseFloat(el.getAttribute('data-to'))||0, pre=el.getAttribute('data-prefix')||'', suf=el.getAttribute('data-suffix')||'', sep=el.getAttribute('data-sep');
@@ -797,8 +903,8 @@ document.querySelectorAll('form.lead-form').forEach(function(f,fi){
   cityLink.addEventListener('click',function(){ cidInp.value=''; geoAck=false; paintGeo(); cidInp.focus(); });
 
   if(warn){
-    var _WSOFT='A DFT é especializada em <b>distribuição B2B recorrente</b>. Para fretes pontuais ou de baixo volume talvez não sejamos o parceiro ideal, mas se quiser pode enviar que avaliamos.';
-    var _WMUD='<b>Não atendemos mudanças nem fretes residenciais.</b> Somos uma transportadora focada em distribuição B2B recorrente (de empresa para empresa) — para esse tipo de serviço, infelizmente não somos o parceiro indicado.';
+    var _WSOFT='A DFT é especializada em <b>distribuição B2B recorrente</b>. Para demandas pontuais ou de baixo volume talvez não sejamos o parceiro ideal, mas se quiser pode enviar que avaliamos.';
+    var _WMUD='<b>Não atendemos mudanças nem transportes residenciais.</b> Somos uma transportadora focada em distribuição B2B recorrente (de empresa para empresa) — para esse tipo de serviço, infelizmente não somos o parceiro indicado.';
     f.querySelectorAll('[name="tipo_operacao"],[name="volume"]').forEach(function(s){ s.addEventListener('change',function(){
       var tp=(f.querySelector('[name="tipo_operacao"]')||{}).value||'', vl=(f.querySelector('[name="volume"]')||{}).value||'';
       if(/Mudan/i.test(tp)){ warn.innerHTML=_WMUD; warn.classList.add('firm'); warn.classList.add('show'); }

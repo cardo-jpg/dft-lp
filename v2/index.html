@@ -340,7 +340,7 @@ footer img{height:42px}
           <div class="f-row"><div class="f-field"><label>CNPJ</label><input name="cnpj" placeholder="00.000.000/0000-00" inputmode="numeric" maxlength="18" required/></div><div class="f-field"><label>WhatsApp</label><input name="whatsapp" placeholder="(11) 9 0000-0000" required/></div></div>
         </div>
         <div class="f-step" data-step="2">
-          <p class="f-q">Onde você precisa de frete<small>Nossa coleta é feita na região de São Paulo.</small></p>
+          <p class="f-q">Onde você precisa de atendimento<small>Nossa coleta é feita na região de São Paulo.</small></p>
           <div class="f-row" style="grid-template-columns:90px 1fr">
             <div class="f-field"><label>UF</label><select name="uf" required><option value="">—</option></select></div>
             <div class="f-field"><label>Cidade</label><input name="cidade" placeholder="Digite a cidade" autocomplete="off" required/><datalist></datalist></div>
@@ -351,9 +351,9 @@ footer img{height:42px}
         </div>
         <div class="f-step" data-step="3">
           <p class="f-q">Sobre a operação<small>Pra direcionar o atendimento certo.</small></p>
-          <div class="f-field"><label>Quanto você gasta com frete por mês?</label><select name="volume" required><option value="">Selecione</option><option>Até R$ 10 mil</option><option>R$ 10–30 mil</option><option>R$ 30–100 mil</option><option>Acima de R$ 100 mil</option></select></div>
+          <div class="f-field"><label>Quanto você gasta com transporte por mês?</label><select name="volume" required><option value="">Selecione</option><option>Até R$ 10 mil</option><option>R$ 10–30 mil</option><option>R$ 30–100 mil</option><option>Acima de R$ 100 mil</option></select></div>
           <div class="f-field"><label>Tipo de operação</label><select name="tipo_operacao" required><option value="">Selecione</option><option>Recorrente / frequente</option><option>Pontual / avulsa</option><option>Mudança / residencial</option></select></div>
-          <div class="f-warn">A DFT é especializada em <b>operações recorrentes e dedicadas</b> de carga para indústrias. Para fretes pontuais ou mudanças talvez não sejamos o parceiro ideal — mas se quiser, pode enviar que avaliamos.</div>
+          <div class="f-warn">A DFT é especializada em <b>operações recorrentes e dedicadas</b> de carga para indústrias. Para demandas pontuais ou mudanças talvez não sejamos o parceiro ideal — mas se quiser, pode enviar que avaliamos.</div>
         </div>
         <div class="f-nav">
           <button type="button" class="f-back" hidden>← Voltar</button>
@@ -499,7 +499,7 @@ footer img{height:42px}
           <div class="f-row"><div class="f-field"><label>CNPJ</label><input name="cnpj" placeholder="00.000.000/0000-00" inputmode="numeric" maxlength="18" required/></div><div class="f-field"><label>WhatsApp</label><input name="whatsapp" placeholder="(11) 9 0000-0000" required/></div></div>
         </div>
         <div class="f-step" data-step="2">
-          <p class="f-q">Onde você precisa de frete<small>Nossa coleta é feita na região de São Paulo.</small></p>
+          <p class="f-q">Onde você precisa de atendimento<small>Nossa coleta é feita na região de São Paulo.</small></p>
           <div class="f-row" style="grid-template-columns:90px 1fr">
             <div class="f-field"><label>UF</label><select name="uf" required><option value="">—</option></select></div>
             <div class="f-field"><label>Cidade</label><input name="cidade" placeholder="Digite a cidade" autocomplete="off" required/><datalist></datalist></div>
@@ -510,9 +510,9 @@ footer img{height:42px}
         </div>
         <div class="f-step" data-step="3">
           <p class="f-q">Sobre a operação<small>Pra direcionar o atendimento certo.</small></p>
-          <div class="f-field"><label>Quanto você gasta com frete por mês?</label><select name="volume" required><option value="">Selecione</option><option>Até R$ 10 mil</option><option>R$ 10–30 mil</option><option>R$ 30–100 mil</option><option>Acima de R$ 100 mil</option></select></div>
+          <div class="f-field"><label>Quanto você gasta com transporte por mês?</label><select name="volume" required><option value="">Selecione</option><option>Até R$ 10 mil</option><option>R$ 10–30 mil</option><option>R$ 30–100 mil</option><option>Acima de R$ 100 mil</option></select></div>
           <div class="f-field"><label>Tipo de operação</label><select name="tipo_operacao" required><option value="">Selecione</option><option>Recorrente / frequente</option><option>Pontual / avulsa</option><option>Mudança / residencial</option></select></div>
-          <div class="f-warn">A DFT é especializada em <b>operações recorrentes e dedicadas</b> de carga para indústrias. Para fretes pontuais ou mudanças talvez não sejamos o parceiro ideal — mas se quiser, pode enviar que avaliamos.</div>
+          <div class="f-warn">A DFT é especializada em <b>operações recorrentes e dedicadas</b> de carga para indústrias. Para demandas pontuais ou mudanças talvez não sejamos o parceiro ideal — mas se quiser, pode enviar que avaliamos.</div>
         </div>
         <div class="f-nav">
           <button type="button" class="f-back" hidden>← Voltar</button>
@@ -596,8 +596,8 @@ document.querySelectorAll('form.lead-form').forEach(function(f,fi){
   cityLink.addEventListener('click',function(){ cidInp.value=''; geoAck=false; paintGeo(); cidInp.focus(); });
 
   if(warn){
-    var _WSOFT='A DFT é especializada em <b>distribuição B2B recorrente</b>. Para fretes pontuais ou de baixo volume talvez não sejamos o parceiro ideal, mas se quiser pode enviar que avaliamos.';
-    var _WMUD='<b>Não atendemos mudanças nem fretes residenciais.</b> Somos uma transportadora focada em distribuição B2B recorrente (de empresa para empresa) — para esse tipo de serviço, infelizmente não somos o parceiro indicado.';
+    var _WSOFT='A DFT é especializada em <b>distribuição B2B recorrente</b>. Para demandas pontuais ou de baixo volume talvez não sejamos o parceiro ideal, mas se quiser pode enviar que avaliamos.';
+    var _WMUD='<b>Não atendemos mudanças nem transportes residenciais.</b> Somos uma transportadora focada em distribuição B2B recorrente (de empresa para empresa) — para esse tipo de serviço, infelizmente não somos o parceiro indicado.';
     f.querySelectorAll('[name="tipo_operacao"],[name="volume"]').forEach(function(s){ s.addEventListener('change',function(){
       var tp=(f.querySelector('[name="tipo_operacao"]')||{}).value||'', vl=(f.querySelector('[name="volume"]')||{}).value||'';
       if(/Mudan/i.test(tp)){ warn.innerHTML=_WMUD; warn.classList.add('firm'); warn.classList.add('show'); }
