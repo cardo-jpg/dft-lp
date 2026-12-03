@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" href="assets/favicon.png"/>
 <link rel="icon" type="image/x-icon" href="assets/favicon.ico"/>
 <link rel="apple-touch-icon" href="assets/favicon.png"/>
-<meta name="description" content="Transporte de cargas fracionadas B2B em todo o estado de São Paulo. Capital e Grande SP em até 24h, interior de 48h a 72h. Operação e frota próprias, 15 bases de apoio e OTD de 97% a 98%. Reduza custo e otimize tempo no frete fracionado."/>
+<meta name="description" content="Transporte de cargas fracionadas B2B em todo o estado de São Paulo. Capital e Grande SP em até 24h, interior de 48h a 72h. Operação e frota próprias, 15 bases de apoio e OTD de 97% a 98%. Reduza custo e otimize tempo na sua operação de cargas fracionadas."/>
 <link rel="canonical" href="https://lp.dftlogistica.com.br/v6/"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="DFT Logística"/>
@@ -40,7 +40,7 @@
       "address": { "@type": "PostalAddress", "streetAddress": "Rua Serra da Mantiqueira, 73", "addressLocality": "Vargem Grande Paulista", "addressRegion": "SP", "addressCountry": "BR" },
       "areaServed": [ { "@type": "State", "name": "São Paulo" }, { "@type": "Place", "name": "Região Sudeste do Brasil" } ],
       "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "07:00", "closes": "18:00" },
-      "knowsAbout": ["Transporte de cargas fracionadas","Frete fracionado em São Paulo","Distribuição B2B","Armazenagem e cross docking","Rastreamento de cargas","OTD (entregas no prazo)"],
+      "knowsAbout": ["Transporte de cargas fracionadas","Transporte fracionado em São Paulo","Distribuição B2B","Armazenagem e cross docking","Rastreamento de cargas","OTD (entregas no prazo)"],
       "makesOffer": [
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Transporte de cargas fracionadas B2B", "description": "Distribuição em que a carga compartilha a estrutura com outros embarques, reduzindo custo e otimizando tempo, sem veículo exclusivo." } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Armazenagem, picking, packing e cross docking", "description": "Solução logística integrada com gestão de estoque, separação e expedição." } }
@@ -172,11 +172,11 @@ section{padding:86px 0}
 .cov-stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 22px;box-shadow:0 18px 40px -30px rgba(11,34,56,.5)}
 .cov-stat b{font-weight:900;font-size:2.1rem;color:var(--blue);display:block}
 .cov-stat span{font-size:.86rem;color:var(--muted);font-weight:600}
-.cov-mini{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
+.cov-mini{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
 .cov-mini>div{min-width:0}
-.cov-mini>div b{display:block;font-size:1.45rem;font-weight:900;color:var(--blue);line-height:1}
-.cov-mini>div span{display:block;font-size:.72rem;color:var(--muted);font-weight:600;margin-top:5px;line-height:1.25}
-@media(max-width:560px){.cov-mini{grid-template-columns:repeat(2,1fr);gap:16px 18px}}
+.cov-mini>div b{display:block;font-size:1.22rem;font-weight:900;color:var(--blue);line-height:1;white-space:nowrap}
+.cov-mini>div span{display:block;font-size:.69rem;color:var(--muted);font-weight:600;margin-top:5px;line-height:1.22}
+@media(max-width:560px){.cov-mini{grid-template-columns:repeat(2,1fr);gap:16px 18px}.cov-mini>div b{font-size:1.4rem}}
 
 /* SERVICES */
 .svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
@@ -374,35 +374,43 @@ footer img{height:42px}
 
 /* ===== cena animada: caminho da carga (processo) ===== */
 .flowsec{background:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.scene{max-width:900px;margin:42px auto 0}
-.road{position:relative;height:150px}
-.road-track{position:absolute;left:5%;right:5%;top:70px;height:7px;background:var(--line);border-radius:7px;overflow:hidden}
-.road-fill{position:absolute;left:0;top:0;height:100%;width:0;background:linear-gradient(90deg,var(--blue2),var(--blue));border-radius:7px;transition:width .2s linear}
-.station{position:absolute;top:70px;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;width:150px}
-.st-node{width:58px;height:58px;border-radius:50%;background:var(--white);border:2px solid var(--line);display:grid;place-items:center;color:var(--muted2);position:relative;transition:border-color .4s,color .4s,box-shadow .4s,background .4s}
-.st-node svg{width:26px;height:26px}
-.station.done .st-node{border-color:var(--blue);color:var(--blue)}
-.station.active .st-node{border-color:var(--blue);background:var(--blue);color:#fff;box-shadow:0 0 0 7px var(--blue-soft)}
-.st-check{position:absolute;right:-5px;top:-5px;width:22px;height:22px;border-radius:50%;background:#19a24a;color:#fff;display:grid;place-items:center;opacity:0;transform:scale(.4);transition:opacity .3s,transform .3s}
+.scene{max-width:940px;margin:40px auto 0}
+.track-panel{position:relative;background:linear-gradient(180deg,#ffffff,#eef5fc);border:1px solid var(--line);border-radius:24px;padding:30px 30px 28px;box-shadow:0 34px 70px -46px rgba(11,35,56,.45);overflow:hidden;text-align:center}
+.track-panel::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(19,85,158,.07) 1.1px,transparent 1.1px);background-size:24px 24px;-webkit-mask:radial-gradient(130% 100% at 50% 0,#000,transparent 72%);mask:radial-gradient(130% 100% at 50% 0,#000,transparent 72%);pointer-events:none}
+.rail-live{position:relative;z-index:2;display:inline-flex;align-items:center;gap:8px;font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#157a3d;background:#e7f7ee;border:1px solid #c6ecd5;padding:5px 13px;border-radius:30px}
+.rail-live .rl-dot{width:8px;height:8px;border-radius:50%;background:#19a24a;animation:livep 1.8s infinite}
+.road{position:relative;height:138px;z-index:2;margin-top:12px}
+.road-track{position:absolute;left:5%;right:5%;top:72px;height:12px;background:#e1ebf6;border-radius:12px;box-shadow:inset 0 1px 3px rgba(11,35,56,.12)}
+.road-track::after{content:"";position:absolute;left:14px;right:14px;top:50%;height:2px;transform:translateY(-50%);background:repeating-linear-gradient(90deg,rgba(255,255,255,.95) 0 9px,transparent 9px 20px)}
+.road-fill{position:absolute;left:0;top:0;height:100%;width:0;border-radius:12px;background:linear-gradient(90deg,var(--blue2),var(--blue));box-shadow:0 2px 14px rgba(30,111,192,.45);overflow:hidden;transition:width .2s linear}
+.road-dashes{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 7px,transparent 7px 18px);background-size:18px 100%;animation:dashflow .7s linear infinite}
+@keyframes dashflow{to{background-position:-18px 0}}
+.station{position:absolute;top:72px;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;width:122px;z-index:3}
+.st-node{width:62px;height:62px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 12px 26px -14px rgba(11,35,56,.5);display:grid;place-items:center;color:var(--muted);position:relative;transition:transform .4s,box-shadow .4s,background .4s,color .4s,border-color .4s}
+.st-node svg{width:27px;height:27px}
+.station.done .st-node{border-color:#bcd6ef;color:var(--blue)}
+.station.active .st-node{background:linear-gradient(150deg,var(--blue2),var(--blue-d));border-color:transparent;color:#fff;transform:translateY(-4px) scale(1.06);box-shadow:0 18px 32px -14px rgba(13,63,120,.75),0 0 0 6px var(--blue-soft)}
+.st-check{position:absolute;right:-6px;top:-6px;width:23px;height:23px;border-radius:50%;background:#19a24a;color:#fff;display:grid;place-items:center;border:2px solid #fff;opacity:0;transform:scale(.4);transition:opacity .3s,transform .3s}
 .st-check svg{width:13px;height:13px}
 .station.done .st-check{opacity:1;transform:scale(1)}
-.st-label{margin-top:15px;font-size:.78rem;font-weight:700;color:var(--muted);text-align:center;line-height:1.25;transition:color .4s}
-.station.active .st-label,.station.done .st-label{color:var(--ink)}
-.truck{position:absolute;top:70px;left:5%;transform:translate(-50%,-172%);z-index:4;transition:left .2s linear;will-change:left}
-.truck .tk{position:relative;width:46px;height:46px;border-radius:12px;background:var(--white);border:1px solid var(--line);box-shadow:0 10px 22px -10px rgba(11,35,56,.55);display:grid;place-items:center;color:var(--blue-d)}
-.truck .tk svg{width:28px;height:28px}
-.truck .gps{position:absolute;left:50%;top:-9px;transform:translateX(-50%);width:11px;height:11px;border-radius:50%;background:var(--blue2);z-index:2}
-.truck .gps::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid var(--blue2);animation:gpsp 1.5s ease-out infinite}
-@keyframes gpsp{0%{width:11px;height:11px;opacity:.75}100%{width:34px;height:34px;opacity:0}}
-.truck::after{content:"";position:absolute;left:50%;top:50px;transform:translateX(-50%);width:34px;height:7px;border-radius:50%;background:rgba(11,35,56,.14);filter:blur(1px)}
-.road-cap{max-width:640px;margin:34px auto 0;text-align:center;min-height:118px}
-.rc-badge{display:inline-flex;align-items:center;gap:7px;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--blue-d);background:var(--blue-soft);padding:5px 13px;border-radius:20px}
-.rc-title{font-size:1.18rem;font-weight:800;color:var(--ink);margin:12px 0 5px}
-.rc-desc{font-size:.95rem;color:var(--ink2);line-height:1.55;margin:0 auto;max-width:540px;transition:opacity .25s}
-.rc-sec{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-size:.84rem;font-weight:700;color:var(--blue-d);background:var(--white);border:1px solid var(--line);border-radius:22px;padding:6px 14px}
+.st-label{margin-top:16px;font-size:.77rem;font-weight:700;color:var(--muted);text-align:center;line-height:1.26;transition:color .4s}
+.station.active .st-label{color:var(--ink)}.station.done .st-label{color:var(--ink2)}
+.truck{position:absolute;top:72px;left:5%;transform:translate(-50%,-168%);z-index:5;transition:left .2s linear;will-change:left}
+.truck .tk{position:relative;width:54px;height:50px;border-radius:15px;background:linear-gradient(150deg,#fff,#e9f2fc);border:1px solid #cfe0f1;box-shadow:0 16px 28px -12px rgba(11,35,56,.55);display:grid;place-items:center;color:var(--blue-d)}
+.truck .tk svg{width:30px;height:30px}
+.truck .tk-point{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:9px solid #fff;filter:drop-shadow(0 3px 2px rgba(11,35,56,.18))}
+.truck .gps{position:absolute;left:50%;top:-10px;transform:translateX(-50%);width:12px;height:12px;border-radius:50%;background:var(--blue2);box-shadow:0 0 0 3px #fff;z-index:2}
+.truck .gps::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid var(--blue2);animation:gpsp 1.5s ease-out infinite}
+@keyframes gpsp{0%{width:12px;height:12px;opacity:.75}100%{width:38px;height:38px;opacity:0}}
+.truck::after{content:"";position:absolute;left:50%;top:54px;transform:translateX(-50%);width:40px;height:8px;border-radius:50%;background:rgba(11,35,56,.16);filter:blur(2px)}
+.road-cap{position:relative;z-index:2;max-width:560px;margin:24px auto 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:19px 24px;box-shadow:0 18px 40px -30px rgba(11,35,56,.5);min-height:130px}
+.rc-badge{display:inline-flex;align-items:center;gap:7px;font-size:.7rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--blue-d);background:var(--blue-soft);padding:5px 13px;border-radius:20px}
+.rc-title{font-size:1.2rem;font-weight:800;color:var(--ink);margin:12px 0 6px}
+.rc-desc{font-size:.95rem;color:var(--ink2);line-height:1.55;margin:0 auto;max-width:470px;transition:opacity .25s}
+.rc-sec{display:inline-flex;align-items:center;gap:8px;margin-top:13px;font-size:.84rem;font-weight:700;color:var(--blue-d);background:var(--blue-soft);border-radius:22px;padding:7px 15px;text-align:left}
 .rc-sec svg{width:15px;height:15px;flex:0 0 15px}
 .rc-cap-fade{opacity:0}
-@media(max-width:620px){.road{height:118px}.road-track{top:52px}.station{top:52px;width:80px}.st-node{width:44px;height:44px}.st-node svg{width:20px;height:20px}.st-label{font-size:.63rem;margin-top:11px}.truck{top:52px}.truck .tk{width:36px;height:36px}.truck .tk svg{width:22px;height:22px}}
+@media(max-width:620px){.track-panel{padding:24px 14px 22px}.road{height:118px}.road-track{top:56px}.station{top:56px;width:76px}.st-node{width:48px;height:48px;border-radius:14px}.st-node svg{width:21px;height:21px}.st-label{font-size:.6rem;margin-top:12px}.truck{top:56px}.truck .tk{width:42px;height:40px}.truck .tk svg{width:24px;height:24px}.road-cap{padding:16px 15px;min-height:140px}}
 
 /* ===== torre de controle ao vivo / SSW (tecnologia) ===== */
 .ssw-note{max-width:680px;margin:4px auto 34px;text-align:center;font-size:1.02rem;color:var(--ink2);line-height:1.62}
@@ -512,9 +520,9 @@ footer img{height:42px}
 <div class="photoband">
   <img src="assets/dft/frota-rodovia.jpg" alt="Frota própria da DFT Logística nas rodovias de São Paulo"/>
   <div class="wrap">
-    <span class="pb-tag rv">Operação e frota próprias</span>
+    <span class="pb-tag rv">Controle de ponta a ponta</span>
     <h2 class="rv d1">Sua carga nas mãos de quem tem o controle da operação</h2>
-    <p class="rv d2">Frota própria, equipe própria e 15 bases de apoio em São Paulo — da coleta à entrega, sem terceirizar o que importa.</p>
+    <p class="rv d2">Frota, equipe e operação próprias, com 15 bases de apoio em São Paulo — da coleta à entrega, tudo sob o nosso controle.</p>
   </div>
 </div>
 
@@ -533,7 +541,7 @@ footer img{height:42px}
         <p class="note rv d3">Prazos de referência · máximo de 72h no estado de São Paulo, confirmados conforme cobertura e coleta.</p>
         <div class="cov-mini rv d3">
           <div><b class="num" data-to="24" data-suffix="h">0</b><span>Capital e Grande SP</span></div>
-          <div><b>48–72<span style="font-size:1rem">h</span></b><span>Interior do estado</span></div>
+          <div><b>48–72h</b><span>Interior do estado</span></div>
           <div><b class="num" data-to="15">0</b><span>Bases de apoio</span></div>
           <div><b class="num" data-to="100" data-suffix="%">0</b><span>Operação própria</span></div>
         </div>
@@ -598,8 +606,10 @@ footer img{height:42px}
   <div class="wrap">
     <div class="head center"><span class="tag rv">Como funciona</span><h2 class="htitle rv d1">O caminho da sua carga, <span class="blue">sob controle do início ao fim</span></h2><p class="hsub rv d2">Cada etapa é registrada, conferida e monitorada — da coleta à entrega, sem carga solta no caminho.</p></div>
     <div class="scene" id="roadScene">
+      <div class="track-panel">
+      <span class="rail-live"><span class="rl-dot"></span> Rastreando em tempo real</span>
       <div class="road">
-        <div class="road-track"><div class="road-fill" id="roadFill"></div></div>
+        <div class="road-track"><div class="road-fill" id="roadFill"><span class="road-dashes"></span></div></div>
         <div class="station" style="left:5%" data-st="0">
           <div class="st-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-5 9 5v12"/><path d="M3 21h18"/><path d="M8 21v-5h8v5"/><path d="M10 10h4"/></svg><div class="st-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div></div>
           <div class="st-label">Coleta<br>na sua empresa</div>
@@ -616,13 +626,14 @@ footer img{height:42px}
           <div class="st-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.3-3 7.6-7 8.5-4-.9-7-4.2-7-8.5V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg><div class="st-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div></div>
           <div class="st-label">Entrega<br>autorizada</div>
         </div>
-        <div class="truck" id="truck"><span class="gps"></span><div class="tk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h11v9H2z"/><path d="M13 10h4.5l3.5 3.5V16h-8z"/><circle cx="6.5" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg></div></div>
+        <div class="truck" id="truck"><span class="gps"></span><div class="tk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h11v9H2z"/><path d="M13 10h4.5l3.5 3.5V16h-8z"/><circle cx="6.5" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg></div><span class="tk-point"></span></div>
       </div>
       <div class="road-cap">
         <span class="rc-badge" id="rcBadge">Etapa 1 de 4</span>
         <h4 class="rc-title" id="rcTitle">Coleta na sua empresa</h4>
         <p class="rc-desc" id="rcDesc">Retiramos a carga no endereço combinado, dentro da janela acordada com o seu time.</p>
         <div id="rcSecWrap"></div>
+      </div>
       </div>
     </div>
   </div>
@@ -896,10 +907,13 @@ document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
       var k=KF.length-2;
       for(var j=0;j<KF.length-1;j++){if(fr>=KF[j][0]&&fr<KF[j+1][0]){k=j;break;}}
       var a=KF[k],b=KF[k+1],seg=(b[0]-a[0])||1,lt=(fr-a[0])/seg,pos=lerp(a[1],b[1],lt);
-      truck.style.left=pos+'%'; fill.style.width=((pos-5)/0.9)+'%';
+      var snap=pos<lastPos-15; // no fim do ciclo, reinicia sem deslizar pra trás
+      truck.style.transition=snap?'none':''; fill.style.transition=snap?'none':'';
+      truck.style.left=pos+'%'; fill.style.width=((pos-5)/0.9)+'%'; lastPos=pos;
       var st=0; for(var s=0;s<POS.length;s++){if(pos>=POS[s]-0.6)st=s;}
       setStage(st);
     }
+    var lastPos=5;
     var CYCLE=reduce?20000:13000,start=null;
     function loop(ts){if(start==null)start=ts;frame(((ts-start)%CYCLE)/CYCLE);requestAnimationFrame(loop);}
     var go=false,rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!go){go=true;requestAnimationFrame(loop);}});},{threshold:.25});
