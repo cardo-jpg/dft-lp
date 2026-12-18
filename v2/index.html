@@ -343,7 +343,7 @@ footer img{height:42px}
           <p class="f-q">Tipo de operação<small>É o que define se somos o parceiro certo pra você.</small></p>
           <div class="f-field"><label>Qual o tipo da sua operação?</label><select name="tipo_operacao" required><option value="">Selecione</option><option>Recorrente / frequente</option><option>Avulsa / pontual</option><option>Mudança / residencial</option></select></div>
           <div class="f-warn"></div>
-          <a class="f-frac-link" href="../v6/" target="_blank" rel="noopener" hidden style="display:inline-block;margin-top:12px;font-weight:700;color:#13559e;text-decoration:underline">Ver nossa solução para envios avulsos / fracionados →</a>
+          <a class="f-frac-link" href="../v6/" target="_blank" rel="noopener" style="display:none;margin-top:12px;font-weight:700;color:#13559e;text-decoration:underline">Ver nossa solução para envios avulsos / fracionados →</a>
         </div>
         <div class="f-step" data-step="3">
           <p class="f-q">Área de coleta<small>Onde a carga é coletada. Nossa coleta é feita na região de São Paulo.</small></p>
@@ -506,7 +506,7 @@ footer img{height:42px}
           <p class="f-q">Tipo de operação<small>É o que define se somos o parceiro certo pra você.</small></p>
           <div class="f-field"><label>Qual o tipo da sua operação?</label><select name="tipo_operacao" required><option value="">Selecione</option><option>Recorrente / frequente</option><option>Avulsa / pontual</option><option>Mudança / residencial</option></select></div>
           <div class="f-warn"></div>
-          <a class="f-frac-link" href="../v6/" target="_blank" rel="noopener" hidden style="display:inline-block;margin-top:12px;font-weight:700;color:#13559e;text-decoration:underline">Ver nossa solução para envios avulsos / fracionados →</a>
+          <a class="f-frac-link" href="../v6/" target="_blank" rel="noopener" style="display:none;margin-top:12px;font-weight:700;color:#13559e;text-decoration:underline">Ver nossa solução para envios avulsos / fracionados →</a>
         </div>
         <div class="f-step" data-step="3">
           <p class="f-q">Área de coleta<small>Onde a carga é coletada. Nossa coleta é feita na região de São Paulo.</small></p>
@@ -609,9 +609,9 @@ document.querySelectorAll('form.lead-form').forEach(function(f,fi){
   function _tipoState(){
     var tp=(tipoSel&&tipoSel.value)||'';
     if(!warn) return;
-    if(!tp || /Recorrente/i.test(tp)){ warn.classList.remove('show','firm'); if(fracLink)fracLink.hidden=true; }
-    else if(/avulsa|pontual/i.test(tp)){ warn.innerHTML='Esta página atende <b>operações recorrentes e dedicadas</b>. Para envios <b>avulsos ou fracionados</b>, temos a solução certa:'; warn.classList.add('show'); warn.classList.remove('firm'); if(fracLink)fracLink.hidden=false; }
-    else { warn.innerHTML='<b>Não atendemos mudança nem transporte residencial.</b> Somos uma transportadora de distribuição B2B recorrente, de empresa para empresa.'; warn.classList.add('show'); warn.classList.add('firm'); if(fracLink)fracLink.hidden=true; }
+    if(!tp || /Recorrente/i.test(tp)){ warn.classList.remove('show','firm'); if(fracLink)fracLink.style.display='none'; }
+    else if(/avulsa|pontual/i.test(tp)){ warn.innerHTML='Esta página atende <b>operações recorrentes e dedicadas</b>. Para envios <b>avulsos ou fracionados</b>, temos a solução certa:'; warn.classList.add('show'); warn.classList.remove('firm'); if(fracLink)fracLink.style.display='inline-block'; }
+    else { warn.innerHTML='<b>Não atendemos mudança nem transporte residencial.</b> Somos uma transportadora de distribuição B2B recorrente, de empresa para empresa.'; warn.classList.add('show'); warn.classList.add('firm'); if(fracLink)fracLink.style.display='none'; }
   }
   if(tipoSel){ tipoSel.addEventListener('change',_tipoState); }
 
